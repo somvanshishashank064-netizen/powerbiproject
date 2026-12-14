@@ -1,0 +1,3 @@
+relationship 144a1981-6c83-56af-a2ab-b267a301336b
+	fromColumn: loans.issue_date
+	toColumn: Date.Date

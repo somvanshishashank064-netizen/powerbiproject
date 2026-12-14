@@ -1,0 +1,38 @@
+table Date
+	lineageTag: 5d3e10d4-39a9-50eb-a436-20e2612af4c3
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 25de7d3e-a1e2-5e05-acf5-05c29535987d
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: e564445a-6efb-5b86-82d7-b8e04d8db5b9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column Month
+		dataType: dateTime
+		formatString: yyyy-MM
+		lineageTag: 076829d6-9584-5022-8fbe-226bd3522797
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+	partition Date = calculated
+		mode: import
+		source =
+			ADDCOLUMNS(
+			    CALENDAR(MIN(loans[issue_date]), MAX(loans[issue_date])),
+			    "Year", YEAR([Date]),
+			    "Month", DATE(YEAR([Date]), MONTH([Date]), 1)
+			)

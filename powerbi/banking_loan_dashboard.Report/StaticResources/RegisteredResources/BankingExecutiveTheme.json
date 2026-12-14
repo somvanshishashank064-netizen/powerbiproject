@@ -1,0 +1,64 @@
+{
+  "name": "BankingExecutiveTheme",
+  "dataColors": [
+    "#1B4965",
+    "#2E86AB",
+    "#0E8A7D",
+    "#D9822B",
+    "#C0392B",
+    "#5E60CE",
+    "#64748B",
+    "#4EA8DE"
+  ],
+  "foreground": "#0F2744",
+  "foregroundNeutralSecondary": "#475569",
+  "foregroundNeutralTertiary": "#94A3B8",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F4F6F9",
+  "backgroundNeutral": "#DCE3EC",
+  "tableAccent": "#1B4965",
+  "good": "#0E8A7D",
+  "neutral": "#D9822B",
+  "bad": "#C0392B",
+  "maximum": "#1B4965",
+  "center": "#2E86AB",
+  "minimum": "#DCE3EC",
+  "textClasses": {
+    "callout": {
+      "fontSize": 20,
+      "fontFace": "Segoe UI",
+      "color": "#0F2744"
+    },
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0F2744"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0F2744"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#475569"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F6F9"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

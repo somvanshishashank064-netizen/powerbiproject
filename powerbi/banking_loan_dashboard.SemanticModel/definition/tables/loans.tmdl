@@ -1,0 +1,271 @@
+table loans
+	lineageTag: fa69c139-c2da-5525-bec3-4056d3c3d657
+
+	measure 'Loan Records' = COUNTROWS(loans)
+		formatString: #,0
+		lineageTag: ff366a9d-3afd-5295-9e02-d5510eb3d226
+
+	measure 'Requested Amount' = SUM(loans[loan_amnt])
+		formatString: \$#,0;(\$#,0);\$0
+		lineageTag: cbf7c141-add2-5bda-8717-9adf7e28f9b2
+
+	measure 'Funded Amount' = SUM(loans[funded_amnt])
+		formatString: \$#,0;(\$#,0);\$0
+		lineageTag: e63adf79-4b75-50d4-a2c9-e06f5e9b53e9
+
+	measure 'Avg Loan Amount' = AVERAGE(loans[loan_amnt])
+		formatString: \$#,0;(\$#,0);\$0
+		lineageTag: cd8abd7f-3d85-55d2-a89b-bcfb63826bcf
+
+	measure 'Avg Interest Rate' = DIVIDE(AVERAGE(loans[int_rate]), 100)
+		formatString: 0.00%
+		lineageTag: 8df20f0f-a9ba-5e24-917b-abd0ccea24f6
+
+	measure 'Charged Off Loans' = CALCULATE([Loan Records], loans[loan_outcome] = "Charged Off")
+		formatString: #,0
+		lineageTag: b08ad6d0-7c8a-5b7c-b0c5-5e91656027e3
+
+	measure 'Fully Paid Loans' = CALCULATE([Loan Records], loans[loan_outcome] = "Fully Paid")
+		formatString: #,0
+		lineageTag: 8178deaf-83cd-5f36-bd20-eb3d63281ac0
+
+	measure 'Current Loans' = CALCULATE([Loan Records], loans[loan_outcome] = "Current")
+		formatString: #,0
+		lineageTag: 01871bef-c324-5292-903b-eef1c5cf3881
+
+	measure 'Late Loans' = CALCULATE([Loan Records], loans[loan_outcome] = "Late")
+		formatString: #,0
+		lineageTag: 5e9cd33d-9cfd-5fe3-9d1c-42a7e67c6407
+
+	measure 'Charged Off Rate' = DIVIDE([Charged Off Loans], [Charged Off Loans] + [Fully Paid Loans])
+		formatString: 0.00%
+		lineageTag: 14862f73-d01b-5f22-a48d-0916c889a57c
+
+	measure 'Principal Received' = SUM(loans[total_rec_prncp])
+		formatString: \$#,0;(\$#,0);\$0
+		lineageTag: 23edb715-cd7e-57bd-b169-93eca5e7f7c2
+
+	measure 'Interest Received' = SUM(loans[total_rec_int])
+		formatString: \$#,0;(\$#,0);\$0
+		lineageTag: 2ff13334-f0be-53c4-bf30-444786e53c47
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 412d8fc6-7c10-5297-914c-fc6d0607542a
+		summarizeBy: none
+		sourceColumn: id
+
+	column loan_amnt
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$0
+		lineageTag: 27862aba-aa1f-5ab8-aa00-eab6de8daeed
+		summarizeBy: sum
+		sourceColumn: loan_amnt
+
+	column funded_amnt
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$0
+		lineageTag: f752f122-025b-5b21-aeba-28c486851a35
+		summarizeBy: sum
+		sourceColumn: funded_amnt
+
+	column term_months
+		dataType: int64
+		formatString: 0
+		lineageTag: 3aaa7219-acd7-5702-8974-12220d6cd3d5
+		summarizeBy: none
+		sourceColumn: term_months
+
+	column int_rate
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0679caa7-fd52-5d26-9582-58d04a681e88
+		summarizeBy: average
+		sourceColumn: int_rate
+
+	column installment
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$0.00
+		lineageTag: 37deb27b-2346-5418-9561-1d35cc8fd3c8
+		summarizeBy: sum
+		sourceColumn: installment
+
+	column grade
+		dataType: string
+		lineageTag: 1b90e8fe-68ae-5871-8595-a211531dcf8a
+		summarizeBy: none
+		sourceColumn: grade
+
+	column sub_grade
+		dataType: string
+		lineageTag: 2d7873a6-370f-51a1-89a9-4d2f9af0ef96
+		summarizeBy: none
+		sourceColumn: sub_grade
+
+	column emp_length
+		dataType: string
+		lineageTag: 1f1aa1e8-571c-54ba-aa1a-30f09850a60d
+		summarizeBy: none
+		sortByColumn: emp_length_sort
+		sourceColumn: emp_length
+
+	column emp_length_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 55e6a9e0-6454-52da-8f87-be236984934f
+		summarizeBy: none
+		sourceColumn: emp_length_sort
+
+	column home_ownership
+		dataType: string
+		lineageTag: 5feaad7f-1df6-527b-8614-2d16b8f4dda3
+		summarizeBy: none
+		sourceColumn: home_ownership
+
+	column annual_inc
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$0
+		lineageTag: ca9bc1c0-548d-5a79-9c3c-919067448ed4
+		summarizeBy: average
+		sourceColumn: annual_inc
+
+	column income_category
+		dataType: string
+		lineageTag: 4d861363-27fa-53e5-9fd2-49eb1c4d83da
+		summarizeBy: none
+		sortByColumn: income_category_sort
+		sourceColumn: income_category
+
+	column income_category_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fe6b0ab0-3fa8-5852-9814-278c7a2cec9b
+		summarizeBy: none
+		sourceColumn: income_category_sort
+
+	column loan_amount_category
+		dataType: string
+		lineageTag: dabcf7f4-14e9-5aad-8c5f-a7aafd32f17d
+		summarizeBy: none
+		sortByColumn: loan_amount_category_sort
+		sourceColumn: loan_amount_category
+
+	column loan_amount_category_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6a7661e0-3872-55bd-b7f8-c21e4b72c417
+		summarizeBy: none
+		sourceColumn: loan_amount_category_sort
+
+	column issue_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 32c841c2-884e-5a95-9361-8d8b82e59077
+		summarizeBy: none
+		sourceColumn: issue_date
+
+	column issue_year
+		dataType: int64
+		formatString: 0
+		lineageTag: e5766f5a-bd55-5800-9633-0d94ca4b53c1
+		summarizeBy: none
+		sourceColumn: issue_year
+
+	column issue_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 13e59748-dad0-5f63-b176-a1962a533c43
+		summarizeBy: none
+		sourceColumn: issue_month
+
+	column loan_status
+		dataType: string
+		lineageTag: f9d63322-672b-54b0-8616-0318b9bf4820
+		summarizeBy: none
+		sourceColumn: loan_status
+
+	column loan_outcome
+		dataType: string
+		lineageTag: 0d8c0315-74fc-5183-919a-04f3d25feb5f
+		summarizeBy: none
+		sourceColumn: loan_outcome
+
+	column is_charged_off
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f74d18d-3499-5f08-b1b8-50b3ce2d54fe
+		summarizeBy: none
+		sourceColumn: is_charged_off
+
+	column purpose
+		dataType: string
+		lineageTag: 331c3510-712f-5b58-8336-69bd2b3c0cde
+		summarizeBy: none
+		sourceColumn: purpose
+
+	column addr_state
+		dataType: string
+		lineageTag: 72a2bf59-8f1d-57b5-a496-56699482dd71
+		summarizeBy: none
+		sourceColumn: addr_state
+
+	column dti
+		dataType: double
+		formatString: 0.00
+		lineageTag: 03a98447-337e-5c1e-8288-c535bd8a7f32
+		summarizeBy: average
+		sourceColumn: dti
+
+	column verification_status
+		dataType: string
+		lineageTag: e674473e-1e1e-55cf-b87a-f94d4652e7ea
+		summarizeBy: none
+		sourceColumn: verification_status
+
+	column application_type
+		dataType: string
+		lineageTag: 8d3736ae-0456-5995-adfd-cca5030f32ef
+		summarizeBy: none
+		sourceColumn: application_type
+
+	column total_pymnt
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$0.00
+		lineageTag: 187c0b7c-d70b-5d6d-9480-c8093340b080
+		summarizeBy: sum
+		sourceColumn: total_pymnt
+
+	column total_rec_prncp
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$0
+		lineageTag: ae48d39f-eb34-5223-ba70-5a8fbc7f542f
+		summarizeBy: sum
+		sourceColumn: total_rec_prncp
+
+	column total_rec_int
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$0
+		lineageTag: 8c6e9883-78de-5107-84c7-cf50815f6597
+		summarizeBy: sum
+		sourceColumn: total_rec_int
+
+	column recoveries
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$0.00
+		lineageTag: a332aa52-5a9f-5ce0-a274-b50413cf57d1
+		summarizeBy: sum
+		sourceColumn: recoveries
+
+	partition loans = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:\bank loan project\Banking-Customer-Loan-Analytics\data\processed\cleaned_loan_data.csv"),[Delimiter=",", Columns=31, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"id", Int64.Type}, {"loan_amnt", type number}, {"funded_amnt", type number}, {"term_months", Int64.Type}, {"int_rate", type number}, {"installment", type number}, {"grade", type text}, {"sub_grade", type text}, {"emp_length", type text}, {"emp_length_sort", Int64.Type}, {"home_ownership", type text}, {"annual_inc", type number}, {"income_category", type text}, {"income_category_sort", Int64.Type}, {"loan_amount_category", type text}, {"loan_amount_category_sort", Int64.Type}, {"issue_date", type date}, {"issue_year", Int64.Type}, {"issue_month", Int64.Type}, {"loan_status", type text}, {"loan_outcome", type text}, {"is_charged_off", Int64.Type}, {"purpose", type text}, {"addr_state", type text}, {"dti", type number}, {"verification_status", type text}, {"application_type", type text}, {"total_pymnt", type number}, {"total_rec_prncp", type number}, {"total_rec_int", type number}, {"recoveries", type number}}, "en-US")
+			in
+			    #"Changed Type"
